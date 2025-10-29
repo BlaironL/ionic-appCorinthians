@@ -1,0 +1,10 @@
+.tab-content {
+  background-color: #fff9f9;
+}
+
+.game-card {
+  margin-bottom: 12px;
+  border-left: 5px solid #e53935;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}

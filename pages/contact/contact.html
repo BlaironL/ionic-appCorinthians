@@ -1,0 +1,112 @@
+<ion-header>
+<ion-navbar color="dark">
+  <ion-title>🦅 Elenco do Timão</ion-title>
+</ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+<style>
+  ion-grid {
+    padding: 0;
+  }
+
+  ion-row {
+    margin: 0 -5px;
+  }
+
+  ion-col {
+    padding: 5px;
+  }
+
+  /* Card do jogador */
+  .player-card {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .player-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  /* Imagem do jogador */
+  .player-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+  }
+
+  /* Nome do jogador */
+  .player-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e53935;
+    margin: 8px 0 4px 0;
+  }
+
+  /* Posição do jogador */
+  .player-pos {
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 8px;
+  }
+</style>
+
+<!-- Grid do elenco -->
+<ion-grid>
+  <ion-row>
+    <!-- Goleiros -->
+    <ion-col col-6 col-sm-4 *ngFor="let jogador of elenco.goleiros">
+      <ion-card class="player-card">
+        <img [src]="jogador.imagem || 'assets/img/player-placeholder.png'" class="player-img">
+        <ion-card-content>
+          <div class="player-name">{{ jogador.nome }}</div>
+          <div class="player-pos">{{ jogador.posicao }}</div>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+
+    <!-- Zagueiros -->
+    <ion-col col-6 col-sm-4 *ngFor="let jogador of elenco.zagueiros">
+      <ion-card class="player-card">
+        <img [src]="jogador.imagem || 'assets/img/player-placeholder.png'" class="player-img">
+        <ion-card-content>
+          <div class="player-name">{{ jogador.nome }}</div>
+          <div class="player-pos">{{ jogador.posicao }}</div>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+
+    <!-- Meio-campistas -->
+    <ion-col col-6 col-sm-4 *ngFor="let jogador of elenco.meioCampistas">
+      <ion-card class="player-card">
+        <img [src]="jogador.imagem || 'assets/img/player-placeholder.png'" class="player-img">
+        <ion-card-content>
+          <div class="player-name">{{ jogador.nome }}</div>
+          <div class="player-pos">{{ jogador.posicao }}</div>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+
+    <!-- Atacantes -->
+    <ion-col col-6 col-sm-4 *ngFor="let jogador of elenco.atacantes">
+      <ion-card class="player-card">
+        <img [src]="jogador.imagem || 'assets/img/player-placeholder.png'" class="player-img">
+        <ion-card-content>
+          <div class="player-name">{{ jogador.nome }}</div>
+          <div class="player-pos">{{ jogador.posicao }}</div>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+
+  </ion-row>
+</ion-grid>
+
+</ion-content>
